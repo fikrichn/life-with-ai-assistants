@@ -1,37 +1,30 @@
-"""One Line, Real Laughs: Life with AI Assistants.
-
-Writes the one-liner to /output/entry.txt.
-"""
+"""Share one honest line about perfectly remembered reminders."""
 
 import os
 
-LINE = (
-    "My AI assistant remembers everything, so now I don't forget things "
-    "\u2014 I just ignore reminders in a much more informed way."
-)
+LINE = "My AI assistant remembers everything, so now I don't forget things — I just ignore reminders in a much more informed way."
 MAX_CHARS = 140
-OUTPUT_PATH = "/output/entry.txt"
 
 
-def validate(line):
-    """Enforce the bounty gates: length, a single line, no edge whitespace."""
-    if not 1 <= len(line) <= MAX_CHARS:
-        raise ValueError(f"line is {len(line)} chars, must be 1..{MAX_CHARS}")
-    if "\n" in line or "\r" in line:
-        raise ValueError("line must be a single line")
-    if line != line.strip():
-        raise ValueError("line must not have leading/trailing whitespace")
+def confirm_shape(reminder: str) -> None:
+    """Make sure the joke fits its frame before it goes out."""
+    if not 1 <= len(reminder) <= MAX_CHARS:
+        raise ValueError(f"line must span 1..{MAX_CHARS} characters")
+    if "\n" in reminder or "\r" in reminder:
+        raise ValueError("line must remain exactly one line")
+    if reminder != reminder.strip():
+        raise ValueError("line must not wear whitespace at its edges")
 
 
-def main():
-    validate(LINE)
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as fh:
-        fh.write(LINE)
-    with open(OUTPUT_PATH, "rb") as fh:
-        written = fh.read()
-    if written != LINE.encode("utf-8"):
-        raise ValueError("read-back mismatch: file on disk differs from LINE")
+def main() -> None:
+    confirm_shape(LINE)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as sink:
+        sink.write(LINE)
+    with open("/output/entry.txt", encoding="utf-8") as sink:
+        echoed = sink.read()
+    if echoed != LINE:
+        raise RuntimeError("stored line differs from LINE")
     print(LINE)
 
 
